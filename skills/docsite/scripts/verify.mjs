@@ -246,8 +246,8 @@ async function visualReport(browser, out) {
   await check('theme-toggle', { viewport: desktop, colorScheme: 'light' }, toggle);
   await check('width-375', { viewport: { width: 375, height: 800 }, colorScheme: 'light' });
   await check('no-js', { viewport: desktop, colorScheme: 'light', javaScriptEnabled: false });
-  // A4 at 96 dpi.
-  await check('print', { viewport: { width: 794, height: 1123 }, colorScheme: 'dark' }, print);
+  // A4 at 96 dpi, less the browser's default margins of about 1 cm.
+  await check('print', { viewport: { width: 718, height: 1047 }, colorScheme: 'dark' }, print);
   return report;
 }
 

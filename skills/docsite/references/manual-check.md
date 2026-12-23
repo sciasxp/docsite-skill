@@ -15,5 +15,5 @@ For when `scripts/verify.mjs` cannot run, or runs without a browser. In the hand
 
 1. Light and dark are legible, both by the system setting and by the theme button.
 2. At 375 px wide the page does not scroll sideways, except inside `.scroll`.
-3. The print preview is light even from the dark theme, hides the toolbar, navigation and controls, and shows every `details` open.
+3. The print preview is light even from the dark theme, hides the toolbar, navigation and controls, and shows every `details` open. No table or figure is cut at the right edge.
 4. With JavaScript off, all content and figures are there.

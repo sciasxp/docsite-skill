@@ -51,3 +51,14 @@ test('print problems are reported: dark page, visible toolbar, closed details', 
   const closed = run(t, swap("'beforeprint'", "'nothing'").replace('</main>', '<details><summary>a</summary>b</details></main>'));
   assert.match(closed.out, /1 details closed in print/);
 });
+
+test('a wide table fits the printed page, and one that does not is reported', (t) => {
+  const row = (tag) => `<tr>${`<${tag}><code>module/${'LongIdentifier'.repeat(2)}</code></${tag}>`.repeat(5)}</tr>`;
+  const table = `<div class="scroll"><table><thead>${row('th')}</thead><tbody>${row('td')}</tbody></table></div>`;
+  const page = swap('</main>', `${table}</main>`);
+  const fits = run(t, page);
+  assert.equal(fits.code, 0, fits.out);
+  const rule = /^ table\{min-width:0.*\n/m;
+  assert.match(page, rule);
+  assert.match(run(t, page.replace(rule, '')).out, /visual print: \d+ problem[^]*horizontal scroll/);
+});
