@@ -147,7 +147,7 @@ tests/install.sh                    # instalador em um HOME descartável
 node --test tests/visual.test.mjs   # precisa do Playwright: rode em uma pasta onde o pacote seja encontrado
 ```
 
-O CI roda tudo em Linux, macOS e Windows (o instalador em Linux e macOS), mais o `shellcheck`.
+O CI roda tudo em Linux e Windows (o instalador só em Linux), mais o `shellcheck`. No macOS, rode à mão antes do push.
 
 ## Licença
 

@@ -147,7 +147,7 @@ tests/install.sh                    # instalador en un HOME desechable
 node --test tests/visual.test.mjs   # necesita Playwright: ejecútalo en una carpeta donde se encuentre el paquete
 ```
 
-El CI ejecuta todo en Linux, macOS y Windows (el instalador en Linux y macOS), además de `shellcheck`.
+El CI ejecuta todo en Linux y Windows (el instalador solo en Linux), además de `shellcheck`. En macOS, ejecútalo a mano antes del push.
 
 ## Licencia
 

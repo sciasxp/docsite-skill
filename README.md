@@ -147,7 +147,7 @@ tests/install.sh                    # installer in a throwaway HOME
 node --test tests/visual.test.mjs   # needs Playwright: run it from a folder where the package resolves
 ```
 
-CI runs them on Linux, macOS and Windows (the installer on Linux and macOS), plus `shellcheck`.
+CI runs them on Linux and Windows (the installer on Linux only), plus `shellcheck`. On macOS, run them by hand before a push.
 
 ## License
 
