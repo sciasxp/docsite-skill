@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck install.sh tests/install.sh
+
+  static:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test tests/static.test.mjs
+
+  visual:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/visual.test.mjs
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/install.sh
+      - name: Install from a download (the one-line curl path)
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p home/.claude
+          D=home/.claude/skills/docsite
+          HOME="$PWD/home" sh -s -- --agent claude --ref "$GITHUB_SHA" < "$GITHUB_WORKSPACE/install.sh"
+          test -f "$D/SKILL.md"
+          HOME="$PWD/home" sh -s -- --agent claude --uninstall < "$GITHUB_WORKSPACE/install.sh"
+          test ! -e "$D"
